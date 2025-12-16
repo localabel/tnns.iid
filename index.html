@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tunas.id</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital@0;1&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #4a6fa5;
+            --secondary: #166088;
+            --accent: #ff7e5f;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --radius: 10px;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', Montserrat;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f5f7fb;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 10px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            font-weight: 600;
+            color: var(--dark);
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-links a.active {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+        
+        /* Page Styles */
+        .page {
+            display: none;
+            padding-top: 80px;
+            min-height: calc(100vh - 80px);
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        /* Home Page */
+        .hero {
+            background: var(--gradient);
+            color: white;
+            padding: 100px 0 80px;
+            border-radius: 0 0 30px 30px;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+        
+        .feature-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            color: var(--secondary);
+        }
+        
+        .inclusion-principles {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 50px;
+            box-shadow: var(--shadow);
+            margin-bottom: 80px;
+        }
+        
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .principle-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .principle-item i {
+            color: var(--accent);
+            font-size: 1.5rem;
+            margin-right: 15px;
+            margin-top: 5px;
+        }
+        
+        /* Login/Register Page */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 70vh;
+            padding: 40px 0;
+        }
+        
+        .auth-box {
+            background-color: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 450px;
+            padding: 40px;
+        }
+        
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            color: #888;
+            transition: var(--transition);
+        }
+        
+        .auth-tab.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+            margin-bottom: -2px;
+        }
+        
+        .auth-form {
+            display: none;
+        }
+        
+        .auth-form.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            font-family: 'Nunito', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.2);
+        }
+        
+        /* Dashboard Page */
+        .dashboard-header {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        
+        .upload-area {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            text-align: center;
+            border: 2px dashed #ddd;
+            transition: var(--transition);
+        }
+        
+        .upload-area:hover {
+            border-color: var(--primary);
+        }
+        
+        .upload-area i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .file-types {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .file-type {
+            display: flex;
+            align-items: center;
+            background-color: #f0f5ff;
+            padding: 8px 15px;
+            border-radius: 50px;
+        }
+        
+        .file-type i {
+            font-size: 1rem;
+            margin-right: 8px;
+            color: var(--primary);
+        }
+        
+        .files-container {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 50px;
+        }
+        
+        .files-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .files-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .file-card {
+            border: 1px solid #eee;
+            border-radius: var(--radius);
+            padding: 20px;
+            transition: var(--transition);
+        }
+        
+        .file-card:hover {
+            box-shadow: var(--shadow);
+        }
+        
+        .file-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .pdf {
+            background-color: #ffe8e8;
+            color: #e74c3c;
+        }
+        
+        .image {
+            background-color: #e8f4ff;
+            color: #3498db;
+        }
+        
+        .video {
+            background-color: #f0e8ff;
+            color: #9b59b6;
+        }
+        
+        .document {
+            background-color: #e8fff0;
+            color: #2ecc71;
+        }
+        
+        .file-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+        
+        .file-action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #888;
+            transition: var(--transition);
+        }
+        
+        .file-action-btn:hover {
+            color: var(--primary);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background-color: var(--success);
+            color: white;
+            padding: 15px 25px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            z-index: 1001;
+            display: none;
+            align-items: center;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .notification i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .mobile-toggle {
+                display: block;
+            }
+            
+            .inclusion-principles {
+                padding: 30px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                padding: 80px 0 60px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .dashboard-header .btn {
+                margin-top: 20px;
+            }
+            
+            .upload-area {
+                padding: 30px 20px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .auth-box {
+                padding: 30px 20px;
+            }
+            
+            .feature-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+       <a href="#" class="logo" data-page="home">
+    <img src="2.png" alt="" 
+         style="height: 150px; width: auto; margin-right: 10px;">
+    <span style="font-size: 2rem;">Tunas (Temu Guru dan Anak Spesial)</span>
+</a>
+            
+            <div class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" class="active" data-page="home">Beranda</a></li>
+                <li><a href="#" data-page="auth">Login/Daftar</a></li>
+                <li><a href="#" data-page="about">About and Material</a></li>
+
+    </div>
+</div>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notification-text">Pendaftaran berhasil! Email konfirmasi telah dikirim.</span>
+    </div>
+
+    <!-- Home Page -->
+    <section class="page active" id="home">
+     <div class="hero">
+    <div class="container">
+        <!-- TAMBAHKAN GAMBAR DI SINI -->
+        <div class="hero-image" style="text-align: center; margin-bottom: 40px;">
+            <img src="Kompetensi Guru Tentang ABK.jpg" alt="Pendidikan Inklusi" 
+                 style="max-width: 800px; width: 100%; border-radius: 20px; 
+                        box-shadow: 0 15px 40px rgba(0,0,0,0.2);">
+        </div>
+        
+        <h1>Pendidikan Inklusi untuk Semua</h1>
+        <p>Mewujudkan pendidikan yang adil, setara, dan tanpa diskriminasi.</p>
+        <a href="#" class="btn btn-primary" data-page="auth">Bergabung Sekarang</a>
+    </div>
+</div>
+        
+        <div class="container">
+            <div class="features">
+                <div class="feature-card">
+                    <i class="fas fa-universal-access"></i>
+                    <h3>Aksesibilitas</h3>
+                    <p>Menyediakan fasilitas dan metode pembelajaran yang dapat diakses oleh semua siswa dengan berbagai kebutuhan.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-hands-helping"></i>
+                    <h3>Dukungan Penuh</h3>
+                    <p>Memberikan dukungan dan bantuan yang diperlukan untuk memastikan setiap siswa dapat belajar dengan optimal.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Kolaborasi</h3>
+                    <p>Mendorong kolaborasi antara guru, siswa, orang tua, dan komunitas untuk menciptakan lingkungan belajar inklusif.</p>
+                </div>
+            </div>
+            
+            <div class="inclusion-principles">
+                <h2>Prinsip Pendidikan Inklusi</h2>
+                <p>Pendidikan inklusi didasarkan pada prinsip-prinsip berikut:</p>
+                
+                <div class="principles-grid">
+                    <div>
+                        <div class="principle-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Kesetaraan</h4>
+                                <p>Setiap siswa memiliki hak yang sama untuk mendapatkan pendidikan berkualitas.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="principle-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Diversitas</h4>
+                                <p>Menghargai dan merayakan perbedaan sebagai kekayaan dalam proses pembelajaran.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="principle-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Partisipasi</h4>
+                                <p>Mendorong partisipasi aktif semua siswa dalam kegiatan belajar mengajar.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="principle-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Fleksibilitas</h4>
+                                <p>Mengadaptasi metode pembelajaran sesuai dengan kebutuhan individu siswa.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="principle-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Kolaborasi</h4>
+                                <p>Kerja sama antara semua pihak terkait untuk menciptakan sistem pendidikan inklusif.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="principle-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Pemberdayaan</h4>
+                                <p>Memfasilitasi pengembangan potensi dan kemampuan setiap siswa secara maksimal.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login/Register Page -->
+    <section class="page" id="auth">
+        <div class="container">
+            <div class="auth-container">
+                <div class="auth-box">
+                    <div class="auth-tabs">
+                        <div class="auth-tab active" data-tab="login">Login</div>
+                        <div class="auth-tab" data-tab="register">Daftar</div>
+                    </div>
+                    
+                    <!-- Login Form -->
+                    <form class="auth-form active" id="loginForm">
+                        <div class="form-group">
+                            <label for="loginEmail">Email</label>
+                            <input type="email" class="form-control" id="loginEmail" placeholder="nama@email.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" class="form-control" id="loginPassword" placeholder="Masukkan password" required>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Masuk</button>
+                        
+                        <div style="text-align: center; margin-top: 20px;">
+                            <p>Belum punya akun? <a href="#" class="switch-tab" data-tab="register">Daftar di sini</a></p>
+                        </div>
+                    </form>
+                    
+                    <!-- Register Form -->
+                    <form class="auth-form" id="registerForm">
+                        <div class="form-group">
+                            <label for="registerName">Nama Lengkap</label>
+                            <input type="text" class="form-control" id="registerName" placeholder="Nama lengkap" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="registerEmail">Email</label>
+                            <input type="email" class="form-control" id="registerEmail" placeholder="nama@email.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="registerPassword">Password</label>
+                            <input type="password" class="form-control" id="registerPassword" placeholder="Buat password minimal 8 karakter" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="registerConfirmPassword">Konfirmasi Password</label>
+                            <input type="password" class="form-control" id="registerConfirmPassword" placeholder="Ulangi password" required>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Daftar Sekarang</button>
+                        
+                        <div style="text-align: center; margin-top: 20px;">
+                            <p>Sudah punya akun? <a href="#" class="switch-tab" data-tab="login">Login di sini</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard / Data Storage Page -->
+    <section class="page" id="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <div>
+                        <h3>Selamat Datang, <span id="userName">Pengguna</span></h3>
+                        <p>Anda memiliki <strong id="fileCount">6</strong> file tersimpan</p>
+                    </div>
+                </div>
+                
+
+            </div>
+            
+
+    </section>
+
+    <!-- About Page -->
+    <section class="page" id="about">
+        <div class="container">
+            <div class="hero" style="background: var(--secondary); margin-top: 30px; margin-bottom: 50px;">
+                <h1>Tentang Tunas (Bertumbuh dan Menumbuhkan Benih)</h1>
+                <p>Platform digital yang mendukung penerapan pendidikan inklusif di Indonesia. Mendukung SDGs 2030 NO.04 (PENDIDIKAN BERKUALITAS)
+    <div onclick="
+    const v = this.querySelector('video');
+    v.style.display = 'block';
+    v.play();
+    v.muted = false;
+    this.querySelector('.preview').style.display = 'none';
+" style="cursor: pointer;">
+    
+    <div class="preview" style="
+        background: url('thumbnails/video-thumb.jpg') center/cover;
+        height: 300px; border-radius: 10px; position: relative;">
+        <div style="position: absolute; top: 50%; left: 50%; 
+                   transform: translate(-50%, -50%); text-align: center; color: white;">
+            <div style="font-size: 4rem;">▶</div>
+            <div style="font-size: 1.2rem; margin-top: 10px;">Klik untuk putar dengan suara</div>
+        </div>
+    </div>
+    
+    <video style="width: 100%; border-radius: 10px; display: none;" controls>
+        <source src="Do you know all 17 SDGs_.mp4" type="video/mp4">
+        <source src="Apa Itu Pendidikan Inklusif_ Membangun Sekolah Dasar yang Menyambut Semua Anak.mp4" type="video/mp4">
+    </video>
+</div>
+                </p>
+                <img src="SDGs04.png" alt="Picture: SDGs 2030 No. 04" srcset="Pendidikan Berkualitas">
+                <p>Untuk informasi lebih lanjut, kunjungi <a href="https://data.unicef.org/sdgs/goal-4-quality-education/">Data unicef.com</a>.</p>
+                <p>GOAL 4: QUALITY EDUCATION
+Ensure inclusive and equitable quality education and promote lifelong learning opportunities for all. Tujuan 4 bertujuan untuk memastikan pendidikan berkualitas yang inklusif dan adil serta mempromosikan kesempatan belajar sepanjang hayat bagi semua. Tujuan ini mendukung pengurangan kesenjangan dan ketidakadilan dalam pendidikan, baik dalam hal akses maupun kualitas. Tujuan ini mengakui kebutuhan untuk menyediakan pendidikan berkualitas bagi semua, dan terutama bagi kelompok rentan, termasuk anak-anak miskin, anak-anak yang tinggal di daerah pedesaan, penyandang disabilitas, masyarakat adat, dan anak-anak pengungsi.</p>
+                <iframe src="Panduan_Inklusif.pdf" frameborder="0"></iframe>
+                <a href="https://simplebooklet.com/ebooktunas"></a>
+            </p>
+</div>
+            
+            <div class="inclusion-principles">
+                <h2>Visi & Misi</h2>
+                
+                <div style="margin-bottom: 30px;">
+                    <h3>Visi</h3>
+                    <p>Menjadi platform utama yang mendorong terciptanya ekosistem pendidikan inklusif di Indonesia, di mana setiap individu memiliki kesempatan yang sama untuk mengembangkan potensinya secara maksimal.</p>
+                </div>
+                
+                <div>
+                    <h3>Misi</h3>
+                    <div class="principles-grid">
+                        <div class="principle-item">
+                            <i class="fas fa-bullseye"></i>
+                            <div>
+                                <h4>Menyediakan Akses</h4>
+                                <p>Menyediakan akses terhadap sumber daya dan materi pembelajaran inklusif.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="principle-item">
+                            <i class="fas fa-bullseye"></i>
+                            <div>
+                                <h4>Meningkatkan Kesadaran</h4>
+                                <p>Meningkatkan kesadaran masyarakat tentang pentingnya pendidikan inklusif.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="principle-item">
+                            <i class="fas fa-bullseye"></i>
+                            <div>
+                                <h4>Memfasilitasi Kolaborasi</h4>
+                                <p>Memfasilitasi kolaborasi antar pemangku kepentingan pendidikan inklusif.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="principle-item">
+                            <i class="fas fa-bullseye"></i>
+                            <div>
+                                <h4>Mengembangkan Kapasitas</h4>
+                                <p>Mengembangkan kapasitas pendidik dalam menerapkan praktik pendidikan inklusif.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Tunas</h3>
+                    <p>Platform pendidikan inklusif yang menyediakan sumber daya, alat, dan komunitas untuk mendukung pendidikan yang setara bagi semua.</p>
+                    <div style="margin-top: 20px;">
+                        <a href="#" class="btn btn-secondary">Hubungi Kami</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Tautan Cepat</h3>
+                    <ul class="footer-links">
+                        <img src="" alt="">
+                        <li><a href="#" data-page="home">Beranda</a></li>
+                        <li><a href="#" data-page="auth">Login/Daftar</a></li>
+                        <li><a href="#" data-page="dashboard">Materi Tunas</a></li>
+                        <li><a href="#" data-page="about">Tentang</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Kontak</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> info@tunas.id</li>
+                        <li><i class="fas fa-phone"></i> (021) 1234-5678</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Indonesia</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Tunas. Semua hak dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+        const pages = document.querySelectorAll('.page');
+        const navLinksItems = document.querySelectorAll('.nav-links a');
+        const authTabs = document.querySelectorAll('.auth-tab');
+        const authForms = document.querySelectorAll('.auth-form');
+        const switchTabs = document.querySelectorAll('.switch-tab');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const notification = document.getElementById('notification');
+        const notificationText = document.getElementById('notification-text');
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const uploadTrigger = document.getElementById('uploadTrigger');
+        const filesGrid = document.getElementById('filesGrid');
+        const fileCount = document.getElementById('fileCount');
+        const userName = document.getElementById('userName');
+        const userAvatar = document.getElementById('userAvatar');
+        
+        // Sample files data
+        const sampleFiles = [
+            { id: 1, name: "Panduan Pendidikan Inklusi.pdf", type: "pdf", size: "2.4 MB", date: "2023-10-15" },
+            { id: 2, name: "Workshop Inklusi.jpg", type: "image", size: "1.8 MB", date: "2023-10-10" },
+            { id: 3, name: "Strategi Pembelajaran.mp4", type: "video", size: "45.2 MB", date: "2023-10-05" },
+            { id: 4, name: "Modul Asesmen.docx", type: "document", size: "0.8 MB", date: "2023-09-28" },
+            { id: 5, name: "Laporan Hasil Penelitian.pdf", type: "pdf", size: "3.1 MB", date: "2023-09-20" },
+            { id: 6, name: "Infografis Inklusi.png", type: "image", size: "1.2 MB", date: "2023-09-15" }
+        ];
+        
+        // Initialize files
+        function renderFiles() {
+            filesGrid.innerHTML = '';
+            sampleFiles.forEach(file => {
+                const fileCard = document.createElement('div');
+                fileCard.className = 'file-card';
+                
+                let iconClass, iconText;
+                if (file.type === 'pdf') {
+                    iconClass = 'pdf';
+                    iconText = '<i class="fas fa-file-pdf"></i>';
+                } else if (file.type === 'image') {
+                    iconClass = 'image';
+                    iconText = '<i class="fas fa-image"></i>';
+                } else if (file.type === 'video') {
+                    iconClass = 'video';
+                    iconText = '<i class="fas fa-video"></i>';
+                } else {
+                    iconClass = 'document';
+                    iconText = '<i class="fas fa-file-word"></i>';
+                }
+                
+                fileCard.innerHTML = `
+                    <div class="file-icon ${iconClass}">
+                        ${iconText}
+                    </div>
+                    <h4>${file.name}</h4>
+                    <p><small>Ukuran: ${file.size}</small></p>
+                    <p><small>Tanggal: ${file.date}</small></p>
+                    <div class="file-actions">
+                        <button class="file-action-btn" title="Unduh">
+                            <i class="fas fa-download"></i>
+                        </button>
+                        <button class="file-action-btn" title="Bagikan">
+                            <i class="fas fa-share-alt"></i>
+                        </button>
+                        <button class="file-action-btn" title="Hapus">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                
+                filesGrid.appendChild(fileCard);
+            });
+            
+            fileCount.textContent = sampleFiles.length;
+        }
+        
+        // Mobile menu toggle
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileToggle.querySelector('i').classList.toggle('fa-bars');
+            mobileToggle.querySelector('i').classList.toggle('fa-times');
+        });
+        
+        // Page navigation
+        document.querySelectorAll('[data-page]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const pageId = link.getAttribute('data-page');
+                
+                // Hide mobile menu if open
+                navLinks.classList.remove('active');
+                mobileToggle.querySelector('i').classList.remove('fa-times');
+                mobileToggle.querySelector('i').classList.add('fa-bars');
+                
+                // Show selected page
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                    if (page.id === pageId) {
+                        page.classList.add('active');
+                    }
+                });
+                
+                // Update active nav link
+                navLinksItems.forEach(item => {
+                    item.classList.remove('active');
+                    if (item.getAttribute('data-page') === pageId) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+        });
+        
+        // Auth tabs switching
+        authTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.getAttribute('data-tab');
+                
+                // Update active tab
+                authTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // Show corresponding form
+                authForms.forEach(form => {
+                    form.classList.remove('active');
+                    if (form.id === `${tabId}Form`) {
+                        form.classList.add('active');
+                    }
+                });
+            });
+        });
+        
+        // Switch between login and register forms
+        switchTabs.forEach(tab => {
+            tab.addEventListener('click', (e) => {
+                e.preventDefault();
+                const tabId = tab.getAttribute('data-tab');
+                
+                // Update active tab
+                authTabs.forEach(t => t.classList.remove('active'));
+                document.querySelector(`[data-tab="${tabId}"]`).classList.add('active');
+                
+                // Show corresponding form
+                authForms.forEach(form => {
+                    form.classList.remove('active');
+                    if (form.id === `${tabId}Form`) {
+                        form.classList.add('active');
+                    }
+                });
+            });
+        });
+        
+        // Login form submission
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Simple validation
+            if (email && password) {
+                // In a real app, this would be an API call
+                showNotification('Login berhasil! Mengarahkan ke dashboard...', 'success');
+                
+                // Update user info
+                const nameFromEmail = email.split('@')[0];
+                userName.textContent = nameFromEmail.charAt(0).toUpperCase() + nameFromEmail.slice(1);
+                userAvatar.textContent = nameFromEmail.charAt(0).toUpperCase();
+                
+                // Navigate to dashboard after a delay
+                setTimeout(() => {
+                    document.querySelector('[data-page="dashboard"]').click();
+                }, 1500);
+            } else {
+                showNotification('Harap isi semua field!', 'error');
+            }
+        });
+        
+        // Register form submission
+        registerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+            
+            // Simple validation
+            if (!name || !email || !password || !confirmPassword) {
+                showNotification('Harap isi semua field!', 'error');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showNotification('Password dan konfirmasi password tidak cocok!', 'error');
+                return;
+            }
+            
+            if (password.length < 8) {
+                showNotification('Password minimal 8 karakter!', 'error');
+                return;
+            }
+            
+            // In a real app, this would be an API call
+            showNotification('Pendaftaran berhasil! Email konfirmasi telah dikirim.', 'success');
+            
+            // Update user info
+            userName.textContent = name;
+            userAvatar.textContent = name.charAt(0).toUpperCase();
+            
+            // Navigate to dashboard after a delay
+            setTimeout(() => {
+                document.querySelector('[data-page="dashboard"]').click();
+            }, 2000);
+            
+            // Reset form
+            registerForm.reset();
+        });
+        
+        // File upload functionality
+        uploadArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+        
+        uploadTrigger.addEventListener('click', () => {
+            fileInput.click();
+        });
+        
+        fileInput.addEventListener('change', (e) => {
+            const files = e.target.files;
+            if (files.length > 0) {
+                handleFileUpload(files);
+            }
+        });
+        
+        // Drag and drop functionality
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, preventDefaults, false);
+        });
+        
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+        
+        ['dragenter', 'dragover'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, highlight, false);
+        });
+        
+        ['dragleave', 'drop'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, unhighlight, false);
+        });
+        
+        function highlight() {
+            uploadArea.style.borderColor = 'var(--primary)';
+            uploadArea.style.backgroundColor = '#f0f5ff';
+        }
+        
+        function unhighlight() {
+            uploadArea.style.borderColor = '#ddd';
+            uploadArea.style.backgroundColor = 'white';
+        }
+        
+        uploadArea.addEventListener('drop', (e) => {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            handleFileUpload(files);
+        });
+        
+        function handleFileUpload(files) {
+            let uploadedCount = 0;
+            
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                
+                // Check file size (max 100MB)
+                if (file.size > 100 * 1024 * 1024) {
+                    showNotification(`File "${file.name}" terlalu besar (maks 100MB)`, 'error');
+                    continue;
+                }
+                
+                // Determine file type
+                let fileType = 'document';
+                if (file.type.includes('pdf')) fileType = 'pdf';
+                else if (file.type.includes('image')) fileType = 'image';
+                else if (file.type.includes('video')) fileType = 'video';
+                
+                // Add to sample files
+                sampleFiles.unshift({
+                    id: sampleFiles.length + 1,
+                    name: file.name,
+                    type: fileType,
+                    size: formatFileSize(file.size),
+                    date: new Date().toISOString().split('T')[0]
+                });
+                
+                uploadedCount++;
+            }
+            
+            // Update UI
+            renderFiles();
+            
+            // Show notification
+            if (uploadedCount > 0) {
+                showNotification(`${uploadedCount} file berhasil diunggah!`, 'success');
+            }
+            
+            // Reset file input
+            fileInput.value = '';
+        }
+        
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+        
+        // Notification function
+        function showNotification(message, type = 'success') {
+            notificationText.textContent = message;
+            
+            // Set color based on type
+            if (type === 'error') {
+                notification.style.backgroundColor = 'var(--danger)';
+            } else if (type === 'warning') {
+                notification.style.backgroundColor = 'var(--warning)';
+            } else {
+                notification.style.backgroundColor = 'var(--success)';
+            }
+            
+            // Show notification
+            notification.style.display = 'flex';
+            
+            // Hide after 5 seconds
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 5000);
+        }
+        
+        // Initialize files on page load
+        renderFiles();
+    </script>
+</body>
+</html>
